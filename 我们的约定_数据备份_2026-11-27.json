@@ -1,0 +1,426 @@
+{
+ "app": "our-promise",
+ "v": 1,
+ "exportedAt": "2026-11-27",
+ "config": {
+  "currency": "$",
+  "items": [
+   {
+    "fine": 10,
+    "group": "陪伴",
+    "id": "smile",
+    "kind": "must",
+    "name": "多笑",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "陪伴",
+    "id": "company20",
+    "kind": "must",
+    "name": "陪她 20 分钟",
+    "sched": {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "type": "week"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "陪伴",
+    "id": "company60",
+    "kind": "must",
+    "name": "周六陪她 1 小时",
+    "sched": {
+     "days": [
+      6
+     ],
+     "type": "week"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "陪伴",
+    "hint": "30 分钟",
+    "id": "tv",
+    "kind": "must",
+    "name": "看电视尽量多陪，不睡着",
+    "sched": {
+     "type": "daily"
+    },
+    "star": true
+   },
+   {
+    "fine": 10,
+    "group": "陪伴",
+    "id": "walk",
+    "kind": "must",
+    "name": "散步",
+    "sched": {
+     "type": "daily"
+    },
+    "star": true
+   },
+   {
+    "fine": 10,
+    "group": "陪伴",
+    "id": "bed",
+    "kind": "must",
+    "name": "10:30 上床",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "说话",
+    "hint": "不批评、不指责、不插嘴打断，说两三句共情的话",
+    "id": "talk",
+    "kind": "must",
+    "name": "减压式谈话 5 分钟",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "说话",
+    "id": "write200",
+    "kind": "must",
+    "name": "写 200 字",
+    "sched": {
+     "anchor": "2026-11-18",
+     "n": 2,
+     "type": "every"
+    },
+    "star": true
+   },
+   {
+    "fine": 10,
+    "group": "说话",
+    "id": "write800",
+    "kind": "must",
+    "name": "周日写 800 字",
+    "sched": {
+     "days": [
+      0
+     ],
+     "type": "week"
+    },
+    "star": true
+   },
+   {
+    "fine": 10,
+    "group": "说话",
+    "hint": "“我只是去做一会儿，我都在想着你，有事随时来找我”",
+    "id": "tell",
+    "kind": "must",
+    "name": "玩手机、睡觉、看电视前先跟她说",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "说话",
+    "hint": "吵了就主动暂停，30 分钟内回来",
+    "id": "nofight",
+    "kind": "must",
+    "name": "不吵架",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "生活",
+    "id": "move",
+    "kind": "must",
+    "name": "搬家由 DQ 去做",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "生活",
+    "id": "heart",
+    "kind": "must",
+    "name": "像心疼妈妈一样心疼老婆",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "加分",
+    "id": "read",
+    "kind": "bonus",
+    "name": "给老婆读书",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 10,
+    "group": "加分",
+    "id": "towel",
+    "kind": "bonus",
+    "name": "洗毛巾",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 5,
+    "group": "加分",
+    "hint": "不做不扣",
+    "id": "cook",
+    "kind": "bonus",
+    "name": "做饭",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "ask": true,
+    "fine": 0,
+    "group": "加分",
+    "hint": "加多少老婆决定",
+    "id": "surprise",
+    "kind": "bonus",
+    "name": "惊喜",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   },
+   {
+    "fine": 50,
+    "group": "扣分",
+    "id": "askcook",
+    "kind": "minus",
+    "name": "要求老婆做饭",
+    "sched": {
+     "type": "daily"
+    },
+    "star": false
+   }
+  ],
+  "startDate": "2026-11-18"
+ },
+ "days": {
+  "2026-11-18": {
+   "amounts": {},
+   "done": {
+    "bed": true,
+    "company20": true,
+    "cook": true,
+    "heart": true,
+    "move": true,
+    "nofight": true,
+    "smile": true,
+    "talk": true,
+    "tell": true,
+    "tv": true,
+    "walk": true,
+    "write200": true
+   },
+   "excused": false,
+   "snap": {
+    "ask": {
+     "surprise": true
+    },
+    "due": [
+     "smile",
+     "company20",
+     "tv",
+     "walk",
+     "bed",
+     "talk",
+     "write200",
+     "tell",
+     "nofight",
+     "move",
+     "heart",
+     "read",
+     "towel",
+     "cook",
+     "surprise",
+     "askcook"
+    ],
+    "fines": {
+     "askcook": 50,
+     "bed": 10,
+     "company20": 10,
+     "cook": 5,
+     "heart": 10,
+     "move": 10,
+     "nofight": 10,
+     "read": 10,
+     "smile": 10,
+     "surprise": 0,
+     "talk": 10,
+     "tell": 10,
+     "towel": 10,
+     "tv": 10,
+     "walk": 10,
+     "write200": 10
+    },
+    "kinds": {
+     "askcook": "minus",
+     "bed": "must",
+     "company20": "must",
+     "cook": "bonus",
+     "heart": "must",
+     "move": "must",
+     "nofight": "must",
+     "read": "bonus",
+     "smile": "must",
+     "surprise": "bonus",
+     "talk": "must",
+     "tell": "must",
+     "towel": "bonus",
+     "tv": "must",
+     "walk": "must",
+     "write200": "must"
+    },
+    "names": {
+     "askcook": "要求老婆做饭",
+     "bed": "10:30 上床",
+     "company20": "陪她 20 分钟",
+     "cook": "做饭",
+     "heart": "像心疼妈妈一样心疼老婆",
+     "move": "搬家由 DQ 去做",
+     "nofight": "不吵架",
+     "read": "给老婆读书",
+     "smile": "多笑",
+     "surprise": "惊喜",
+     "talk": "减压式谈话 5 分钟",
+     "tell": "玩手机、睡觉、看电视前先跟她说",
+     "towel": "洗毛巾",
+     "tv": "看电视尽量多陪，不睡着",
+     "walk": "散步",
+     "write200": "写 200 字"
+    }
+   },
+   "updatedAt": 1795060334940
+  },
+  "2026-11-19": {
+   "amounts": {},
+   "done": {
+    "company20": true,
+    "cook": true,
+    "heart": true,
+    "nofight": true,
+    "smile": true,
+    "talk": true,
+    "tv": true
+   },
+   "excused": true,
+   "snap": {
+    "ask": {
+     "surprise": true
+    },
+    "due": [
+     "smile",
+     "company20",
+     "tv",
+     "walk",
+     "bed",
+     "talk",
+     "tell",
+     "nofight",
+     "move",
+     "heart",
+     "read",
+     "towel",
+     "cook",
+     "surprise",
+     "askcook"
+    ],
+    "fines": {
+     "askcook": 50,
+     "bed": 10,
+     "company20": 10,
+     "cook": 5,
+     "heart": 10,
+     "move": 10,
+     "nofight": 10,
+     "read": 10,
+     "smile": 10,
+     "surprise": 0,
+     "talk": 10,
+     "tell": 10,
+     "towel": 10,
+     "tv": 10,
+     "walk": 10
+    },
+    "kinds": {
+     "askcook": "minus",
+     "bed": "must",
+     "company20": "must",
+     "cook": "bonus",
+     "heart": "must",
+     "move": "must",
+     "nofight": "must",
+     "read": "bonus",
+     "smile": "must",
+     "surprise": "bonus",
+     "talk": "must",
+     "tell": "must",
+     "towel": "bonus",
+     "tv": "must",
+     "walk": "must"
+    },
+    "names": {
+     "askcook": "要求老婆做饭",
+     "bed": "10:30 上床",
+     "company20": "陪她 20 分钟",
+     "cook": "做饭",
+     "heart": "像心疼妈妈一样心疼老婆",
+     "move": "搬家由 DQ 去做",
+     "nofight": "不吵架",
+     "read": "给老婆读书",
+     "smile": "多笑",
+     "surprise": "惊喜",
+     "talk": "减压式谈话 5 分钟",
+     "tell": "玩手机、睡觉、看电视前先跟她说",
+     "towel": "洗毛巾",
+     "tv": "看电视尽量多陪，不睡着",
+     "walk": "散步"
+    }
+   },
+   "updatedAt": 1795147110556
+  }
+ },
+ "mood": {
+  "2026-11-27": {
+   "at": 1795827970502,
+   "v": 5
+  }
+ },
+ "payments": {
+  "entries": []
+ }
+}

@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1b1b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="我们的约定">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff2442'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E">
+<title>我们的约定</title>
+<style>
+/* Layout: 小红书式 — 白色吸顶栏 + 红色下划线标签，浅灰底上的白色圆角卡片，红色渐变的今日概况，#话题 式分组标签 */
+:root{
+  --bg:#f5f5f5;            /* 页面底色 */
+  --card:#ffffff;
+  --ink:#333333;           /* 正文 */
+  --title:#1a1a1a;         /* 标题 */
+  --muted:#999999;
+  --line:#f0f0f0;
+  --fill:#f5f5f5;
+  --rose:#ff2442;          /* 小红书红：主色、勾选 */
+  --rose-2:#ff5c7a;
+  --rose-soft:#fff0f2;
+  --fine:#ff5000;          /* 要交的钱 */
+  --fine-soft:#fff3eb;
+  --good:#12a26b;          /* 加分 */
+  --good-soft:#e7f6ef;
+  --rest:#a3a3a3;
+  --c-full:#ff2442;--c-most:#ff9aa9;--c-some:#ffe1e6;--c-none:#d9d9d9;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-hand:var(--font);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e0e0e;--card:#1b1b1b;--ink:#e6e6e6;--title:#f5f5f5;--muted:#8a8a8a;--line:#2a2a2a;--fill:#262626;
+  --rose:#ff3b5c;--rose-2:#ff6a85;--rose-soft:#3a1a21;--fine:#ff7a33;--fine-soft:#35220f;--good:#2fc58a;--good-soft:#11301f;--rest:#8a8a8a;
+  --c-full:#ff3b5c;--c-most:#8f3443;--c-some:#4a242b;--c-none:#3a3a3a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0e0e;--card:#1b1b1b;--ink:#e6e6e6;--title:#f5f5f5;--muted:#8a8a8a;--line:#2a2a2a;--fill:#262626;
+  --rose:#ff3b5c;--rose-2:#ff6a85;--rose-soft:#3a1a21;--fine:#ff7a33;--fine-soft:#35220f;--good:#2fc58a;--good-soft:#11301f;--rest:#8a8a8a;
+  --c-full:#ff3b5c;--c-most:#8f3443;--c-some:#4a242b;--c-none:#3a3a3a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+
+/* 吸顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:.5px solid var(--line)}
+.topin{max-width:600px;margin:0 auto;padding-block:10px 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{display:flex;align-items:center;gap:8px;font:800 20px/1.2 var(--font);margin:0;color:var(--title);letter-spacing:.02em}
+h1 .logo{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--rose);color:#fff;font-size:14px}
+h1 small{font:500 11px/1 var(--font);color:var(--rose);background:var(--rose-soft);padding:3px 7px;border-radius:10px}
+h1 small:empty{display:none}
+.tabs.seg{display:flex;justify-content:center;gap:28px;background:none;padding:0;border-radius:0;margin-top:6px}
+.tabs.seg button{flex:none;border:0;background:none;box-shadow:none;color:var(--muted);font:500 16px/1 var(--font);padding:10px 2px 12px;position:relative;cursor:pointer;border-radius:0}
+.tabs.seg button.on{color:var(--title);font-weight:700;background:none;box-shadow:none}
+.tabs.seg button.on::after{content:"";position:absolute;left:50%;bottom:4px;width:22px;height:3px;border-radius:2px;background:var(--rose);transform:translateX(-50%)}
+
+.wrap{max-width:600px;margin:0 auto;padding-block:12px 56px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+@media (min-width:420px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.seg{display:flex;background:var(--card);border-radius:20px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:7px 0;border-radius:18px;cursor:pointer}
+.seg button.on{background:var(--rose-soft);color:var(--rose)}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.daybar{display:flex;align-items:center;gap:8px;padding:2px 0}
+.daybar .d{flex:1;text-align:center;font-weight:700;font-size:17px;color:var(--title);cursor:pointer}
+.daybar .d span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.icon{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--title);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.icon:disabled{opacity:.3;cursor:default}
+.pillbtn{border:0;background:var(--rose);color:#fff;font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:16px;cursor:pointer;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* 今日概况：红色渐变 */
+.sum{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:linear-gradient(120deg,var(--rose),var(--rose-2));color:#fff;padding:16px 18px;border-radius:14px}
+.ring{width:62px;height:62px}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:rgba(255,255,255,.28)}.ring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.sum .t{font-size:12px;color:rgba(255,255,255,.85)}
+.sum .big{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.sum .money{text-align:right}
+.sum .money .big,.sum .money.zero .big{color:#fff}
+.sum .money.zero .t::after{content:" ✓"}
+
+/* 分组：#话题 标签 */
+.grp{font-size:14px;font-weight:700;color:var(--title);margin:8px 2px 0;display:flex;align-items:center;gap:8px}
+.grp::before{content:"#";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--rose-soft);color:var(--rose);font-size:12px;font-weight:800}
+.grp span{font-size:12px;color:var(--muted);font-weight:400}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:.5px solid var(--line);cursor:pointer;user-select:none;width:100%;background:transparent;border-left:0;border-right:0;border-bottom:0;color:inherit;font:inherit;text-align:left}
+.item:first-child{border-top:0}
+.item:active{background:var(--fill)}
+.chk{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #cfcfcf;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}
+.chk svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transform:scale(.6);transition:all .15s}
+.item.done .chk{background:var(--rose);border-color:var(--rose);transform:scale(1.05)}
+.item.done .chk svg{opacity:1;transform:none}
+.item .txt{flex:1;min-width:0}
+.item .nm{font-size:15px;line-height:1.35;color:var(--title)}
+.item.done .nm{color:var(--muted)}
+.item .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.item .star{color:var(--rose);font-size:12px;margin-left:4px}
+.item .fee{flex:none;font-size:15px;font-weight:700;color:var(--fine);font-variant-numeric:tabular-nums}
+.item.done .fee{color:var(--muted);text-decoration:line-through;font-weight:400}
+.item.past.k-must.miss .fee{background:var(--fine-soft);padding:2px 8px;border-radius:6px}
+.item.k-bonus .fee{color:var(--good)}
+.item.k-bonus.miss .fee{color:var(--muted);font-weight:500}
+.item.k-bonus.done .chk{background:var(--good);border-color:var(--good)}
+.item.k-bonus.done .nm{color:var(--title)}
+.item.k-bonus.done .fee{color:var(--good);text-decoration:none;font-weight:800}
+.item.k-minus .fee{color:var(--muted);font-weight:500}
+.item.k-minus.done .chk{background:var(--fine);border-color:var(--fine)}
+.item.k-minus.done .nm{color:var(--title)}
+.item.k-minus.done .fee{color:#fff;background:var(--rose);padding:2px 8px;border-radius:6px;text-decoration:none;font-weight:800}
+.item.past.k-bonus .fee,.item.past.k-minus.miss .fee{background:none;padding:0}
+.amtrow{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px 12px;font-size:13px;color:var(--good)}
+.amtrow input{width:96px;text-align:right}
+.excused .item.k-must .fee{color:var(--muted);text-decoration:line-through;font-weight:400}
+.ref{font-size:14px;color:var(--muted);line-height:1.7}
+.ref b{color:var(--ink);font-weight:500}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rowline b{color:var(--title)}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:14px;background:var(--c-none);margin:0;cursor:pointer;transition:background .2s}
+.sw input:checked{background:var(--rose)}
+.sw input::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked::before{transform:translateX(20px)}
+textarea{width:100%;min-height:64px;resize:vertical;border:0;border-radius:8px;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;padding:10px 12px}
+
+/* 报告：笔记卡片 */
+.report h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--title)}
+.report h3 .hand,.moodcard h3 .hand,.hand{font-weight:800!important;font-size:17px!important;line-height:1.2!important;color:var(--title);font-family:var(--font)!important}
+.report h3 > span:first-child::before{content:"❤";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rose-soft);color:var(--rose);font-size:13px;margin-right:8px;vertical-align:middle}
+.report p{margin:5px 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:4px 10px;border-radius:14px;background:var(--fill);color:var(--ink)}
+.chip.miss{background:var(--fine-soft);color:var(--fine)}
+.chip.ok{background:var(--good-soft);color:var(--good)}
+.chip.bad{background:var(--rose-soft);color:var(--rose)}
+.muted{color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+.wk{padding:12px 0;border-top:.5px solid var(--line)}
+.wk:first-child{border-top:0;padding-top:4px}
+
+/* 统计：数据中心 */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--title)}
+.kpi .s{font-size:11px;color:var(--muted);margin-top:2px}
+.kpi.owe .v{color:var(--fine)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .h{font-size:11px;color:var(--muted);text-align:center}
+.cal button{aspect-ratio:1;max-width:100%;border:0;border-radius:50%;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;cursor:pointer;background:var(--fill);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0}
+.cal button small{font-size:8px;opacity:.9}
+.cal button.full{background:var(--c-full);color:#fff;font-weight:700}
+.cal button.most{background:var(--c-most);color:#fff;font-weight:700}
+.cal button.some{background:var(--c-some);color:var(--rose)}
+.cal button.none{background:var(--c-none);color:var(--title)}
+.cal button.rest{background:transparent;color:var(--rest);box-shadow:inset 0 0 0 1.5px var(--rest)}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--title)}
+.cal button.blank{background:transparent;cursor:default;color:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.bars .b{display:grid;grid-template-columns:minmax(0,1fr) 44px 60px;gap:10px;align-items:center;padding:9px 0;border-top:.5px solid var(--line);font-size:14px}
+.bars .b:first-child{border-top:0}
+.bars .track{grid-column:1/-1;height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:-3px}
+.bars .track i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--rose-2));border-radius:3px}
+.bars .r{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.bars .f{text-align:right;font-variant-numeric:tabular-nums;color:var(--fine);font-size:13px;font-weight:700}
+.bars .nmm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--title)}
+
+/* 表单 */
+.btn{border:0;border-radius:20px;padding:9px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--fill);color:var(--ink)}
+.btn.pri{background:var(--rose);color:#fff}
+.btn.warn{background:var(--fine-soft);color:var(--fine)}
+.btn.sm{padding:5px 12px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number],input[type=date],select{font:inherit;font-size:16px;border:0;border-radius:8px;background:var(--fill);color:var(--ink);padding:8px 11px;min-width:0}
+.ed{display:grid;grid-template-columns:1fr;gap:8px;padding:14px 0;border-top:.5px solid var(--line)}
+.ed:first-child{border-top:0;padding-top:0}
+.ed .r2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ed .r2 label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.ed input[type=number]{width:84px;text-align:right}
+.ed input[type=checkbox]{accent-color:var(--rose);width:16px;height:16px}
+.wd{display:flex;gap:4px}
+.wd button{width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.wd button.on{background:var(--rose);color:#fff}
+.stars{border:0;background:none;font-size:20px;color:var(--line);cursor:pointer;padding:0 4px}
+.stars.on{color:var(--rose)}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:9px 18px;border-radius:20px;font-size:14px;z-index:40;white-space:nowrap}
+.banner{background:var(--fine-soft);color:var(--fine);border-radius:10px;padding:10px 14px;font-size:14px}
+.empty{text-align:center;padding:28px 16px}
+.empty .hand{margin-bottom:6px}
+
+/* 心情 */
+.moodcard h3{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.moods button{border:0;background:var(--fill);border-radius:12px;padding:10px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:var(--muted);transition:transform .12s,background .15s,opacity .15s}
+.moods button .e{font-size:30px;line-height:1}
+.moods button .t{font-size:11px;white-space:nowrap}
+.moods.picked button{opacity:.4;filter:grayscale(.6)}
+.moods button.on{opacity:1;filter:none;background:var(--rose-soft);color:var(--rose);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--rose);transform:scale(1.04)}
+.moods button:disabled{cursor:default}
+.mstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mstrip div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;background:var(--fill);font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mstrip div .e{font-size:22px;line-height:1.1}
+.mstrip div.none .e{font-size:14px;opacity:.5;line-height:22px}
+.minsight{font-size:14px;line-height:1.7;margin-top:12px;background:var(--rose-soft);border-radius:10px;padding:10px 12px}
+.minsight:has(.note){background:none;padding:0}
+html{-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+img{max-width:100%}
+/* 登录页 */
+#login{position:fixed;inset:0;z-index:100;background:var(--card);display:flex;align-items:center;justify-content:center;padding-block:24px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+#login .lbox{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#login .lg{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--rose),var(--rose-2));color:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 10px 30px color-mix(in srgb,var(--rose) 35%,transparent);margin-bottom:8px}
+#login h2{margin:0;font:800 24px/1.2 var(--font);color:var(--title)}
+#login p{margin:0 0 18px;color:var(--muted);font-size:14px}
+#login form{width:100%;display:flex;flex-direction:column;gap:10px}
+#login input{width:100%;font:inherit;font-size:16px;padding:13px 18px;border:0;border-radius:24px;background:var(--fill);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+#login input:focus{box-shadow:0 0 0 2px var(--rose)}
+#login .go{width:100%;padding:13px;font-size:16px;border-radius:24px;margin-top:6px}
+#login .err{min-height:20px;color:var(--rose);font-size:13px;margin-top:4px}
+.acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.acct .who{font-size:14px;color:var(--title);word-break:break-all}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="topin">
+  <h1><span class="logo">❤</span>我们的约定<small id="who"></small></h1>
+  <div class="seg tabs" role="tablist">
+    <button id="tab-check" class="on" data-v="check">打卡</button>
+    <button id="tab-stats" data-v="stats">统计</button>
+    <button id="tab-set" data-v="set">设置</button>
+  </div>
+</div></header>
+<div class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <!-- 打卡 -->
+  <section id="v-check" style="display:flex;flex-direction:column;gap:14px">
+    <div class="daybar">
+      <button class="icon" id="prev" aria-label="前一天">‹</button>
+      <div class="d" id="dayLabel">今天<span>&nbsp;</span></div>
+      <button class="icon" id="next" aria-label="后一天">›</button>
+    </div>
+    <div class="card sum">
+      <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="ringFg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)"/></svg>
+      <div><div class="t" id="sumT">完成</div><div class="big" id="sumDone">—</div></div>
+      <div class="money" id="sumMoneyBox"><div class="t" id="sumMoneyT">今天到目前要交</div><div class="big" id="sumMoney">$0</div></div>
+    </div>
+    <div class="card moodcard" id="moodCard" hidden><h3><span class="hand">老婆今天的心情</span><span class="note" id="moodHint">请老婆来打分</span></h3><div class="moods" id="moods"></div></div>
+    <div id="yReport"></div>
+    <div id="checkList"><div class="card empty"><div class="hand">正在打开…</div><div class="note">读取你们的约定</div></div></div>
+    <div class="card" id="dayExtras" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="rowline"><div><b style="font-weight:600">这天请假</b><div class="note">生病、出差等特殊情况，这天不罚款</div></div><span class="sw"><input type="checkbox" id="excused" aria-label="这天请假"></span></div>
+      <div><div class="note" style="margin-bottom:6px">今天想对她说的一句话（可不填）</div><textarea id="dayNote" placeholder="比如：今天她做的汤很好喝"></textarea></div>
+    </div>
+    <div id="dayReport"></div>
+    <div class="card ref" id="refList" hidden></div>
+  </section>
+
+  <!-- 统计 -->
+  <section id="v-stats" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="seg" id="range">
+      <button data-r="7" class="on">最近 7 天</button><button data-r="30">最近 30 天</button><button data-r="0">全部</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><div class="rowline" style="margin-bottom:10px"><b>打卡日历</b><span class="note">点一天可以去看、补打卡</span></div><div class="cal" id="cal"></div>
+      <div class="legend"><span><i style="background:var(--c-full)"></i>全部做到</span><span><i style="background:var(--c-most)"></i>做到 70% 以上</span><span><i style="background:var(--c-some)"></i>做到一部分</span><span><i style="background:var(--c-none)"></i>一项没做</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--rest)"></i>请假</span></div></div>
+    <div class="card"><div class="rowline" style="margin-bottom:10px"><b>老婆的心情</b><span class="note">最近 14 天</span></div><div class="mstrip" id="mstrip"></div><div class="minsight" id="minsight"></div></div>
+    <div class="card"><div class="rowline" style="margin-bottom:6px"><b>每一条做得怎么样</b><span class="note" id="barsRange"></span></div><div class="bars" id="bars"></div></div>
+    <div class="card"><div class="rowline" style="margin-bottom:8px"><b>每周结算</b><span class="note" id="owedNote"></span></div><div id="weekList"></div>
+      <div class="note" style="margin-top:8px">每周一到周日算一周，周日结算。罚款和扣分加起来，减去加分，就是这周要交给老婆的钱；加分多过罚款时这周不用交。</div></div>
+  </section>
+
+  <!-- 设置 -->
+  <section id="v-set" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div class="rowline"><div><b>开始日期</b><div class="note">从这天开始算罚款</div></div><input type="date" id="startDate"></div>
+      <div class="rowline"><div><b>货币符号</b></div><input type="text" id="cur" style="width:70px;text-align:center"></div>
+    </div>
+    <div class="card"><div class="rowline" style="margin-bottom:10px"><b>约定和罚款</b><button class="btn sm" id="addItem">＋ 加一条</button></div><div id="editors"></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <div class="acct"><span class="who" id="acctWho">未登录</span><button class="btn sm" id="logout">退出登录</button></div>
+      <div class="rowline"><div><b>数据备份</b><div class="note">导出一份留底；换账号或搬家时用“导入”恢复</div></div><span style="display:flex;gap:8px"><button class="btn sm" id="exportBtn">导出</button><label class="btn sm" for="importFile" style="display:inline-flex;align-items:center">导入</label><input type="file" id="importFile" accept=".json,application/json" hidden></span></div>
+      <div id="importMsg" class="note" hidden></div>
+    </div>
+    <div class="rowline" style="position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px))"><span class="note" id="dirtyNote"></span><button class="btn pri" id="saveCfg" disabled>保存修改</button></div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div id="login" hidden><div class="lbox">
+  <div class="lg">❤</div>
+  <h2>我们的约定</h2><p>登录后，两个人的手机看到的是同一份记录</p>
+  <form id="loginForm" novalidate>
+    <input id="lEmail" type="email" autocomplete="username" placeholder="邮箱" aria-label="邮箱">
+    <input id="lPass" type="password" autocomplete="current-password" placeholder="密码" aria-label="密码">
+    <button class="btn pri go" id="lBtn" type="submit">登录</button>
+  </form>
+  <div class="err" id="lErr" role="alert"></div>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const WD = ['日','一','二','三','四','五','六'];
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const addDays = (k, n) => { const d = parse(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const diff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const dow = k => parse(k).getDay();
+const today = () => keyOf(new Date());
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const label = k => { const d = parse(k); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; };
+
+let db = null, canWrite = true;
+let cfg = null;              // {items, startDate, currency}
+let days = {};               // key -> doc
+let pays = [];               // [{d, amt, note}]
+let moods = {};              // key -> {v: 1..5}  老婆每天的心情（单独存，不会和打卡互相覆盖）
+const MOODS = [{ v: 1, e: '😢', t: '很难过' }, { v: 2, e: '😕', t: '不太开心' }, { v: 3, e: '😐', t: '一般' }, { v: 4, e: '🙂', t: '开心' }, { v: 5, e: '😄', t: '超开心' }];
+const moodOf = k => { const m = moods[k]; return m && m.v >= 1 && m.v <= 5 ? MOODS[m.v - 1] : null; };
+let view = 'check', cur = today(), range = 7;
+let loaded = { cfg: false, days: false, pays: false, moods: false };
+
+const money = n => (cfg && cfg.currency || '$') + (Math.round(n * 100) / 100).toLocaleString('en-CA', { maximumFractionDigits: 2 });
+function toast(t){ const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+
+/* ---------- 规则：哪天要做哪条 ----------
+   类型 kind：must 约定（没做扣钱） / bonus 加分（做了加钱） / minus 扣分（发生了扣钱）
+   ask：加分金额由老婆当天决定（比如“惊喜”） */
+const kindOf = it => (it && it.kind) || 'must';
+function schedText(s){
+  if (!s || s.type === 'daily') return '每天';
+  if (s.type === 'none') return '不用打卡';
+  if (s.type === 'every') return '每 ' + (s.n || 2) + ' 天';
+  if (s.type === 'week') { const ds = (s.days || []).slice().sort((a, b) => (a + 6) % 7 - (b + 6) % 7); return ds.length === 7 ? '每天' : ds.length ? '每周' + ds.map(d => WD[d]).join('、') : '没选日子'; }
+  return '';
+}
+function isDue(it, k){
+  const s = it.sched || { type: 'daily' };
+  if (s.type === 'none') return false;
+  const from = it.since && it.since > cfg.startDate ? it.since : cfg.startDate;
+  if (k < from) return false;
+  if (s.type === 'daily') return true;
+  if (s.type === 'week') return (s.days || []).includes(dow(k));
+  if (s.type === 'every') { const n = Math.max(1, s.n || 2); const d0 = diff(s.anchor || cfg.startDate, k); return d0 >= 0 && d0 % n === 0; }
+  return false;
+}
+function snapFor(k){
+  const due = cfg.items.filter(it => isDue(it, k));
+  const fines = {}, names = {}, kinds = {}, ask = {};
+  due.forEach(it => { fines[it.id] = +it.fine || 0; names[it.id] = it.name; kinds[it.id] = kindOf(it); if (it.ask) ask[it.id] = true; });
+  return { due: due.map(it => it.id), fines, names, kinds, ask };
+}
+/* 一天的结果：过去的日子用当天存下的规则，没打开过的日子用现在的规则 */
+function dayInfo(k){
+  const doc = days[k] || {};
+  const snap = (k < today() && doc.snap) ? doc.snap : snapFor(k);
+  const done = doc.done || {}, amounts = doc.amounts || {};
+  const K = id => (snap.kinds && snap.kinds[id]) || 'must';
+  const val = id => (snap.ask && snap.ask[id]) ? (+amounts[id] || 0) : (snap.fines[id] || 0);
+  const must = snap.due.filter(id => K(id) === 'must');
+  const doneIds = must.filter(id => done[id]);
+  const missIds = must.filter(id => !done[id]);
+  const bonusIds = snap.due.filter(id => K(id) === 'bonus' && done[id]);
+  const minusIds = snap.due.filter(id => K(id) === 'minus' && done[id]);
+  const excused = !!doc.excused;
+  const fine = excused ? 0 : missIds.reduce((a, id) => a + val(id), 0);
+  const bonus = bonusIds.reduce((a, id) => a + val(id), 0);
+  const minus = minusIds.reduce((a, id) => a + val(id), 0);
+  const nameOf = id => { const it = cfg.items.find(x => x.id === id); return it ? it.name : (snap.names && snap.names[id]) || '已删除的项目'; };
+  return { k, due: must, all: snap.due, K, val, doneIds, missIds, bonusIds, minusIds, excused, fine, bonus, minus, net: fine + minus - bonus,
+    snap, nameOf, done, amounts, note: doc.note || '', closed: k < today(), started: k >= cfg.startDate };
+}
+function closedRange(n){         // 已经结束的日子（开始日期 ~ 昨天）
+  const end = addDays(today(), -1);
+  let start = cfg.startDate;
+  if (n) { const s = addDays(today(), -n); if (s > start) start = s; }
+  const out = [];
+  for (let k = start; k <= end; k = addDays(k, 1)) out.push(k);
+  return out;
+}
+function streak(){
+  let n = 0;
+  for (let k = addDays(today(), -1); k >= cfg.startDate; k = addDays(k, -1)) {
+    const d = dayInfo(k); if (d.excused || !d.missIds.length) n++; else break;
+  }
+  return n;
+}
+/* ---------- 每周结算（周一到周日，周日结算） ---------- */
+const weekStart = k => addDays(k, -((dow(k) + 6) % 7));
+function weekInfo(ws){
+  const we = addDays(ws, 6), t = today();
+  let fine = 0, bonus = 0, minus = 0;
+  for (let k = ws > cfg.startDate ? ws : cfg.startDate; k <= we && k <= t; k = addDays(k, 1)) { const d = dayInfo(k); fine += d.fine; bonus += d.bonus; minus += d.minus; }
+  const net = fine + minus - bonus;
+  const settled = pays.find(p => p.week === ws) || null;
+  return { ws, we, fine, bonus, minus, net, due: Math.max(0, net), settled, ended: we < t, canSettle: t >= we };
+}
+function weeks(){              // 从开始那周到本周，最新的在前
+  const out = [];
+  for (let ws = weekStart(today()); ws >= weekStart(cfg.startDate); ws = addDays(ws, -7)) out.push(weekInfo(ws));
+  return out;
+}
+const owedPast = () => weeks().filter(w => w.ended && !w.settled).reduce((a, w) => a + w.due, 0);
+const totalPaid = () => pays.reduce((a, p) => a + (+p.amt || 0), 0);
+const signed = n => n > 0 ? '要交 ' + money(n) : n < 0 ? '加分 ' + money(-n) : money(0);
+
+/* ---------- 写入（同一天一次只写一份） ---------- */
+const chains = {};
+function writeDoc(path, body){
+  if (!db || !canWrite) { toast('只能查看，不能修改'); return Promise.resolve(); }
+  const p = (chains[path] || Promise.resolve()).then(() => db.doc(path).set(body)).catch(e => {
+    if (e && (e.code === 'invalid_argument' || e.code === 'permission-denied')) { canWrite = false; render(); toast('这个账号没有修改权限'); }
+    else if (e && e.code === 'quota_exceeded') toast('存储已满，请删掉一些旧记录');
+    else toast('没保存成功，请检查网络后再点一次');
+  });
+  chains[path] = p; return p;
+}
+function saveDay(k, change, quiet){
+  const doc = JSON.parse(JSON.stringify(days[k] || {}));
+  doc.done = doc.done || {}; doc.amounts = doc.amounts || {};
+  change(doc);
+  if (k >= today() || !doc.snap) doc.snap = snapFor(k);  // 今天的规则随设置更新；过去的日子第一次保存时定下来
+  doc.updatedAt = Date.now();
+  days[k] = doc; if (!quiet) render();
+  writeDoc('days/' + k, doc);
+}
+
+/* ---------- 打卡页 ---------- */
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const listNames = (d, ids) => ids.map(id => d.nameOf(id) + (d.K(id) !== 'must' ? (d.K(id) === 'bonus' ? ' +' : ' −') + money(d.val(id)) : '')).join('、');
+function reportHTML(k, title){
+  const d = dayInfo(k);
+  if (!d.started) return '';
+  const pct = d.due.length ? Math.round(d.doneIds.length / d.due.length * 100) : 100;
+  const head = d.excused ? '这天请假，约定不罚' : !d.due.length ? '这天没有要打卡的约定' : !d.missIds.length ? '约定全部做到了 🎉' : '没做到 ' + d.missIds.length + ' 条';
+  const chip = (ids, cls) => ids.map(id => `<span class="chip ${cls}">${esc(d.nameOf(id))}${d.K(id) === 'bonus' ? ' +' + money(d.val(id)) : d.K(id) === 'minus' ? ' −' + money(d.val(id)) : ''}</span>`).join('');
+  return `<div class="card report"><h3><span><span class="hand">${title}</span> <span class="muted" style="font-weight:500;font-size:13px">${label(k)} 周${WD[dow(k)]}</span></span><button class="pillbtn" data-copy="${k}">复制发给她</button></h3>
+    <p><b>${head}</b>　完成 ${d.doneIds.length}/${d.due.length}（${pct}%）</p>
+    <p>罚款 <b style="color:var(--fine)">${money(d.fine)}</b>　加分 <b style="color:var(--good)">${money(d.bonus)}</b>　扣分 <b style="color:var(--rose)">${money(d.minus)}</b>　→ <b>${signed(d.net)}</b></p>
+    ${(d.missIds.length && !d.excused) || d.bonusIds.length || d.minusIds.length ? `<div class="chips">${d.excused ? '' : chip(d.missIds, 'miss')}${chip(d.bonusIds, 'ok')}${chip(d.minusIds, 'bad')}</div>` : ''}
+    ${moodOf(k) ? `<p style="margin-top:8px">老婆的心情：<span style="font-size:18px">${moodOf(k).e}</span> ${moodOf(k).t}</p>` : ''}
+    ${d.note ? `<p class="muted" style="margin-top:8px">“${esc(d.note)}”</p>` : ''}</div>`;
+}
+function reportText(k){
+  const d = dayInfo(k);
+  const pct = d.due.length ? Math.round(d.doneIds.length / d.due.length * 100) : 100;
+  const lines = ['【我们的约定 · ' + label(k) + ' 周' + WD[dow(k)] + '】'];
+  if (d.excused) lines.push('这天请假，约定不罚');
+  else {
+    lines.push('约定完成 ' + d.doneIds.length + '/' + d.due.length + ' 条（' + pct + '%）');
+    lines.push(d.missIds.length ? '没做到：' + d.missIds.map(d.nameOf).join('、') + '（罚 ' + money(d.fine) + '）' : '约定全部做到了！');
+  }
+  if (d.bonusIds.length) lines.push('加分：' + listNames(d, d.bonusIds));
+  if (d.minusIds.length) lines.push('扣分：' + listNames(d, d.minusIds));
+  lines.push('今天合计：' + signed(d.net));
+  if (moodOf(k)) lines.push('老婆的心情：' + moodOf(k).e + ' ' + moodOf(k).t);
+  if (d.note) lines.push('想对你说：' + d.note);
+  const w = weekInfo(weekStart(k));
+  lines.push('本周到目前：' + signed(w.net) + (dow(k) === 0 ? '（今天周日结算）' : ''));
+  const owed = owedPast(); if (owed > 0) lines.push('之前没结算的：' + money(owed));
+  return lines.join('\n');
+}
+function weekCardHTML(w, title){
+  const status = w.settled ? `<span class="chip ok">已结算 ${money(w.settled.amt)}</span>`
+    : w.canSettle ? (canWrite ? `<button class="btn pri sm" data-settle="${w.ws}">结算：交 ${money(w.due)}</button>` : `<span class="chip miss">待结算 ${money(w.due)}</span>`)
+    : `<span class="chip">周日结算</span>`;
+  return `<div class="wk"><div class="rowline"><b>${title || (label(w.ws) + ' – ' + label(w.we))}</b>${status}</div>
+    <div class="note" style="margin-top:4px">罚款 ${money(w.fine)} · 扣分 ${money(w.minus)} · 加分 ${money(w.bonus)} → <b style="color:var(--ink)">${w.net >= 0 ? '要交 ' + money(w.due) : '加分多出 ' + money(-w.net) + '，这周不用交'}</b></div></div>`;
+}
+function renderCheck(){
+  const t = today(), k = cur;
+  const d = dayInfo(k);
+  $('#dayLabel').innerHTML = (k === t ? '今天' : k === addDays(t, -1) ? '昨天' : label(k)) + `<span>${label(k)} · 周${WD[dow(k)]}</span>`;
+  $('#next').disabled = k >= t;
+  $('#prev').disabled = k <= cfg.startDate;
+  const n = d.due.length, done = d.doneIds.length;
+  $('#sumDone').textContent = done + ' / ' + n;
+  $('#ringFg').setAttribute('stroke-dashoffset', String(169.6 * (1 - (n ? done / n : 1))));
+  $('#sumMoneyT').textContent = (d.closed ? '这天' : '今天到目前') + (d.net > 0 ? '要交' : d.net < 0 ? '加分' : '');
+  $('#sumMoney').textContent = (d.net < 0 ? '+' : '') + money(Math.abs(d.net));
+  $('#sumMoneyBox').classList.toggle('zero', d.net <= 0);
+
+  if (!d.started) {
+    $('#checkList').innerHTML = `<div class="card empty"><div class="hand">还没开始</div><div class="note">约定从 ${label(cfg.startDate)} 开始算</div></div>`;
+  } else {
+    const groups = {}, order = [];
+    d.all.forEach(id => { const it = cfg.items.find(x => x.id === id) || { id, name: d.nameOf(id), group: '其他', kind: d.K(id) }; const g = it.group || '其他'; (groups[g] = groups[g] || []).push(it); });
+    cfg.items.forEach(it => { const g = it.group || '其他'; if (groups[g] && !order.includes(g)) order.push(g); }); Object.keys(groups).forEach(g => { if (!order.includes(g)) order.push(g); });
+    order.sort((a, b) => { const r = g => { const k0 = kindOf(groups[g][0]); return k0 === 'must' ? 0 : k0 === 'bonus' ? 1 : 2; }; return r(a) - r(b); });
+    $('#checkList').innerHTML = !d.all.length ? `<div class="card empty"><div class="hand">这天没有要打卡的</div><div class="note">去“设置”可以加约定</div></div>` :
+      `<div style="display:flex;flex-direction:column;gap:14px" class="${d.excused ? 'excused' : ''}">` + order.map(g => {
+        const kd = kindOf(groups[g][0]);
+        const gh = kd === 'bonus' ? '做了就加分' : kd === 'minus' ? '发生了才勾，勾了就扣' : '';
+        return `<div class="grp">${esc(g)}${gh ? `<span style="font-weight:400;letter-spacing:0;margin-left:8px">${gh}</span>` : ''}</div><div class="list">` + groups[g].map(it => {
+          const kind = d.K(it.id), ok = !!d.done[it.id], ask = !!(d.snap.ask && d.snap.ask[it.id]);
+          const fee = kind === 'must' ? money(d.snap.fines[it.id] || 0) : kind === 'bonus' ? (ask ? (ok ? '+' + money(d.val(it.id)) : '老婆定') : '+' + money(d.snap.fines[it.id] || 0)) : '−' + money(d.snap.fines[it.id] || 0);
+          return `<button class="item k-${kind} ${ok ? 'done' : 'miss'} ${d.closed ? 'past' : ''}" data-id="${esc(it.id)}" aria-pressed="${ok}"><span class="chk">${CHECK}</span><span class="txt"><div class="nm">${esc(it.name)}${it.star ? '<span class="star">★</span>' : ''}</div><div class="sub">${esc(schedText(it.sched))}${it.hint ? ' · ' + esc(it.hint) : ''}</div></span><span class="fee">${fee}</span></button>`
+            + (ask && ok ? `<div class="amtrow"><span>老婆给多少分？</span><input type="number" inputmode="decimal" min="0" step="1" data-amt="${esc(it.id)}" value="${d.amounts[it.id] != null ? +d.amounts[it.id] : ''}" placeholder="金额" ${canWrite ? '' : 'disabled'}></div>` : '');
+        }).join('') + '</div>';
+      }).join('') + '</div>';
+  }
+  const mo = moodOf(k);
+  $('#moodCard').hidden = !d.started;
+  $('#moodCard').querySelector('.hand').textContent = k === t ? '老婆今天的心情' : '老婆这天的心情';
+  $('#moodHint').textContent = mo ? '再点一次可以取消' : '请老婆来打分';
+  $('#moods').classList.toggle('picked', !!mo);
+  $('#moods').innerHTML = MOODS.map(m => `<button data-mood="${m.v}" class="${mo && mo.v === m.v ? 'on' : ''}" aria-pressed="${!!(mo && mo.v === m.v)}" aria-label="${m.t}" ${canWrite ? '' : 'disabled'}><span class="e">${m.e}</span><span class="t">${m.t}</span></button>`).join('');
+  $('#dayExtras').hidden = !d.started; $('#dayExtras').style.display = d.started ? 'flex' : 'none';
+  $('#excused').checked = d.excused;
+  if (document.activeElement !== $('#dayNote')) $('#dayNote').value = d.note;
+  $('#excused').disabled = $('#dayNote').disabled = !canWrite;
+
+  const y = addDays(t, -1);
+  const wk = weekInfo(weekStart(k));
+  $('#yReport').innerHTML = (k === t && dow(t) === 0 ? `<div class="card"><div class="hand" style="font:400 22px/1 var(--font-hand);margin-bottom:10px">本周结算</div>${weekCardHTML(wk, label(wk.ws) + ' – ' + label(wk.we))}</div>` : '')
+    + ((k === t && y >= cfg.startDate) ? reportHTML(y, '昨日报告') : '');
+  $('#dayReport').innerHTML = (k !== t && d.started) ? reportHTML(k, '这天的报告') : (k === t && d.started ? reportHTML(k, '今天到目前') : '');
+  const refs = cfg.items.filter(it => it.sched && it.sched.type === 'none');
+  $('#refList').hidden = !refs.length;
+  $('#refList').innerHTML = refs.length ? '<div class="grp" style="margin:0 0 6px">其他约定（不用打卡）</div>' + refs.map(it => `<div>· <b>${esc(it.name)}</b>${it.hint ? '　' + esc(it.hint) : ''}</div>`).join('') : '';
+}
+$('#checkList').addEventListener('click', e => {
+  if (e.target.closest('.amtrow')) return;
+  const b = e.target.closest('.item'); if (!b || !canWrite) { if (b) toast('只能查看，不能修改'); return; }
+  const id = b.dataset.id;
+  saveDay(cur, doc => { doc.done[id] = !doc.done[id]; if (!doc.done[id]) delete doc.done[id]; });
+});
+let amtT;
+$('#checkList').addEventListener('input', e => {
+  const inp = e.target.closest('[data-amt]'); if (!inp) return;
+  const id = inp.dataset.amt, k = cur, v = Math.max(0, +inp.value || 0);
+  clearTimeout(amtT); amtT = setTimeout(() => { saveDay(k, doc => { doc.amounts[id] = v; }, true); renderSummaryOnly(); }, 700);
+});
+function renderSummaryOnly(){ const d = dayInfo(cur); $('#sumMoneyT').textContent = (d.closed ? '这天' : '今天到目前') + (d.net > 0 ? '要交' : d.net < 0 ? '加分' : ''); $('#sumMoney').textContent = (d.net < 0 ? '+' : '') + money(Math.abs(d.net)); $('#sumMoneyBox').classList.toggle('zero', d.net <= 0); }
+$('#checkList').addEventListener('focusout', e => { if (e.target.closest('[data-amt]')) setTimeout(render, 750); });
+$('#moods').addEventListener('click', e => {
+  const b = e.target.closest('[data-mood]'); if (!b) return;
+  if (!canWrite) { toast('只能查看，不能修改'); return; }
+  const k = cur, v = +b.dataset.mood, same = moodOf(k) && moodOf(k).v === v;
+  moods[k] = { v: same ? 0 : v, at: Date.now() }; render();
+  writeDoc('mood/' + k, moods[k]);
+  if (!same) toast('记下了：' + MOODS[v - 1].e + ' ' + MOODS[v - 1].t);
+});
+$('#prev').onclick = () => { cur = addDays(cur, -1); render(); };
+$('#next').onclick = () => { if (cur < today()) { cur = addDays(cur, 1); render(); } };
+$('#dayLabel').onclick = () => { cur = today(); render(); };
+$('#excused').onchange = e => saveDay(cur, doc => { doc.excused = e.target.checked; });
+let noteT;
+$('#dayNote').addEventListener('input', () => { clearTimeout(noteT); const k = cur; noteT = setTimeout(() => saveDay(k, doc => { doc.note = $('#dayNote').value.trim(); }), 900); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-settle]');
+  if (s) {
+    if (s.dataset.sure !== '1') { s.dataset.sure = '1'; s.textContent = '确认已交给老婆？'; s.classList.add('warn'); s.classList.remove('pri'); return; }
+    const w = weekInfo(s.dataset.settle);
+    pays = pays.filter(p => p.week !== w.ws).concat([{ week: w.ws, d: today(), amt: w.due, note: label(w.ws) + '–' + label(w.we) + ' 结算' }]);
+    render(); toast('已结算 ' + money(w.due)); writeDoc('meta/payments', { entries: pays }); return;
+  }
+  const u = e.target.closest('[data-unsettle]');
+  if (u) {
+    if (u.dataset.sure !== '1') { u.dataset.sure = '1'; u.textContent = '确认撤销'; return; }
+    pays = pays.filter(p => p.week !== u.dataset.unsettle); render(); writeDoc('meta/payments', { entries: pays }); return;
+  }
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const text = reportText(b.dataset.copy);
+  const ok = () => { b.textContent = '已复制 ✓'; setTimeout(() => b.textContent = '复制发给她', 1600); };
+  try { navigator.clipboard.writeText(text).then(ok, () => fallback(text, ok)); } catch (err) { fallback(text, ok); }
+});
+function fallback(text, ok){
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy') ? ok() : toast('复制失败，请长按选择文字'); } catch (e) { toast('复制失败'); } ta.remove();
+}
+
+/* ---------- 统计页 ---------- */
+function renderStats(){
+  const ks = closedRange(range);
+  let due = 0, done = 0, fines = 0, bonus = 0, minus = 0, full = 0;
+  const per = {};
+  ks.forEach(k => {
+    const d = dayInfo(k);
+    bonus += d.bonus; minus += d.minus;
+    const add = (id, f) => { const p = per[id] = per[id] || { id, kind: d.K(id), name: d.nameOf(id), due: 0, done: 0, money: 0 }; f(p); };
+    d.bonusIds.forEach(id => add(id, p => { p.done++; p.money += d.val(id); }));
+    d.minusIds.forEach(id => add(id, p => { p.done++; p.money += d.val(id); }));
+    if (d.excused) { full++; return; }
+    due += d.due.length; done += d.doneIds.length; fines += d.fine; if (!d.missIds.length) full++;
+    d.due.forEach(id => add(id, p => { p.due++; if (d.doneIds.includes(id)) p.done++; else p.money += d.val(id); }));
+  });
+  const rate = due ? Math.round(done / due * 100) : 0;
+  const tdy = dayInfo(today()), wk = weekInfo(weekStart(today()));
+  const owed = owedPast();
+  const mk = ks.concat(today() >= cfg.startDate ? [today()] : []).filter(k => moodOf(k));
+  const mN = mk.length, mAvg = mN ? mk.reduce((a, k) => a + moodOf(k).v, 0) / mN : 0, mHappy = mk.filter(k => moodOf(k).v >= 4).length;
+  $('#kpis').innerHTML = `
+    <div class="kpi"><div class="l">约定完成率</div><div class="v">${due ? rate + '%' : '—'}</div><div class="s">${ks.length} 天 · ${done}/${due} 条 · 全勤 ${full} 天</div></div>
+    <div class="kpi"><div class="l">连续全勤</div><div class="v">${streak()} 天</div><div class="s">今天已做 ${tdy.doneIds.length}/${tdy.due.length}</div></div>
+    <div class="kpi"><div class="l">罚款 + 扣分</div><div class="v" style="color:var(--fine)">${money(fines + minus)}</div><div class="s">罚 ${money(fines)} · 扣 ${money(minus)}</div></div>
+    <div class="kpi"><div class="l">加分</div><div class="v" style="color:var(--good)">${money(bonus)}</div><div class="s">读书、洗毛巾、做饭、惊喜</div></div>
+    <div class="kpi"><div class="l">老婆的平均心情</div><div class="v">${mAvg ? MOODS[Math.round(mAvg) - 1].e + ' ' + mAvg.toFixed(1) : '—'}</div><div class="s">${mN ? '打分 ' + mN + ' 天 · 满分 5' : '还没有打分'}</div></div>
+    <div class="kpi"><div class="l">开心的日子</div><div class="v">${mN ? mHappy + ' 天' : '—'}</div><div class="s">${mN ? '“开心”或“超开心” · 占 ' + Math.round(mHappy / mN * 100) + '%' : '4 分以上算开心'}</div></div>
+    <div class="kpi owe"><div class="l">本周到目前</div><div class="v" ${wk.net < 0 ? 'style="color:var(--good)"' : ''}>${wk.net > 0 ? money(wk.net) : wk.net < 0 ? '+' + money(-wk.net) : money(0)}</div><div class="s">${wk.net >= 0 ? '周日结算要交' : '加分多，这周不用交'}</div></div>
+    <div class="kpi owe"><div class="l">之前没结算</div><div class="v">${money(owed)}</div><div class="s">已交过 ${money(totalPaid())}</div></div>`;
+  $('#barsRange').textContent = ks.length ? label(ks[0]) + ' – ' + label(ks[ks.length - 1]) : '还没有结束的日子';
+  const list = Object.values(per);
+  const musts = list.filter(p => p.kind === 'must').sort((a, b) => (a.done / a.due) - (b.done / b.due));
+  const others = list.filter(p => p.kind !== 'must').sort((a, b) => b.money - a.money);
+  $('#bars').innerHTML = (musts.length ? musts.map(p => { const r = Math.round(p.done / p.due * 100); return `<div class="b"><span class="nmm">${esc(p.name)}</span><span class="r">${r}%</span><span class="f">${p.money ? '-' + money(p.money) : ''}</span><span class="track"><i style="width:${r}%"></i></span></div>`; }).join('') : '')
+    + (others.length ? others.map(p => `<div class="b"><span class="nmm">${esc(p.name)}</span><span class="r">${p.done} 次</span><span class="f" style="color:${p.kind === 'bonus' ? 'var(--good)' : 'var(--rose)'}">${p.kind === 'bonus' ? '+' : '-'}${money(p.money)}</span></div>`).join('') : '')
+    || '<div class="note" style="padding:8px 0">第一天结束后，这里会显示每条约定的完成率、罚款和加分。</div>';
+  // 日历：最近 5 周
+  const t = today(); const end = t; let start = addDays(end, -34); if (start < cfg.startDate) start = cfg.startDate; start = addDays(start, -dow(start));
+  let h = WD.map(w => `<div class="h">${w}</div>`).join('');
+  for (let k = start; k <= addDays(end, 6 - dow(end)); k = addDays(k, 1)) {
+    if (k > t || k < cfg.startDate) { h += `<button class="blank" tabindex="-1" aria-hidden="true">${k > t ? '' : parse(k).getDate()}</button>`; continue; }
+    const d = dayInfo(k); let c = '';
+    if (d.excused) c = 'rest'; else if (k === t) c = ''; else if (!d.due.length || !d.missIds.length) c = 'full'; else { const r = d.doneIds.length / d.due.length; c = r >= .7 ? 'most' : r > 0 ? 'some' : 'none'; }
+    h += `<button class="${c} ${k === t ? 'today' : ''}" data-day="${k}" aria-label="${label(k)}">${parse(k).getDate()}${d.closed && d.net ? `<small>${d.net > 0 ? '-' : '+'}${money(Math.abs(d.net))}</small>` : ''}</button>`;
+  }
+  $('#cal').innerHTML = h;
+  // 心情：最近 14 天
+  let ms = '';
+  for (let k = addDays(t, -13); k <= t; k = addDays(k, 1)) {
+    const m = k >= cfg.startDate ? moodOf(k) : null;
+    ms += `<div class="${m ? '' : 'none'}" title="${label(k)}${m ? ' ' + m.t : ''}"><span class="e">${m ? m.e : '·'}</span>${parse(k).getMonth() + 1}/${parse(k).getDate()}</div>`;
+  }
+  $('#mstrip').innerHTML = ms;
+  const avgOf = arr => arr.length ? (arr.reduce((a, k) => a + moodOf(k).v, 0) / arr.length) : 0;
+  const allK = closedRange(0).filter(k => moodOf(k));
+  const fullK = allK.filter(k => { const d = dayInfo(k); return !d.excused && d.due.length && !d.missIds.length; });
+  const missK = allK.filter(k => { const d = dayInfo(k); return !d.excused && d.missIds.length; });
+  const fmtAvg = arr => { const a = avgOf(arr); return MOODS[Math.round(a) - 1].e + ' ' + a.toFixed(1); };
+  $('#minsight').innerHTML = fullK.length && missK.length
+    ? `约定全部做到的日子（${fullK.length} 天），她的平均心情 <b>${fmtAvg(fullK)}</b>；有没做到的日子（${missK.length} 天），平均 <b>${fmtAvg(missK)}</b>。`
+    : '<span class="note">打分多几天后，这里会比较“约定全部做到”和“有没做到”的日子，她的心情差多少。</span>';
+  const ws = weeks().slice(0, 8);
+  $('#owedNote').textContent = owed > 0 ? '之前没结算 ' + money(owed) : '每周日结算';
+  $('#weekList').innerHTML = ws.map((w, i) => weekCardHTML(w, i === 0 ? '本周 ' + label(w.ws) + ' – ' + label(w.we) : '') + (w.settled && canWrite ? `<div style="text-align:right;margin-top:-4px"><button class="btn sm" data-unsettle="${w.ws}">撤销结算</button></div>` : '')).join('');
+}
+$('#range').onclick = e => { const b = e.target.closest('button'); if (!b) return; range = +b.dataset.r; [...$('#range').children].forEach(x => x.classList.toggle('on', x === b)); renderStats(); };
+$('#cal').onclick = e => { const b = e.target.closest('[data-day]'); if (!b) return; cur = b.dataset.day; setView('check'); };
+
+/* ---------- 设置页 ---------- */
+let draft = null, dirty = false;
+function markDirty(){ dirty = true; $('#saveCfg').disabled = !canWrite; $('#dirtyNote').textContent = '有修改还没保存'; }
+const KIND_LABEL = { must: '罚', bonus: '加', minus: '扣' };
+function renderSet(){
+  if (!draft || !dirty) draft = JSON.parse(JSON.stringify(cfg));
+  $('#startDate').value = draft.startDate; $('#cur').value = draft.currency || '$';
+  $('#editors').innerHTML = draft.items.map((it, i) => {
+    const s = it.sched || { type: 'daily' }, kd = kindOf(it);
+    return `<div class="ed" data-i="${i}">
+      <div class="r2"><input type="text" data-f="name" value="${esc(it.name)}" style="flex:1;min-width:160px" aria-label="内容"><button class="stars ${it.star ? 'on' : ''}" data-f="star" aria-label="重点">★</button></div>
+      <div class="r2">
+        <label>类型 <select data-f="kind"><option value="must" ${kd === 'must' ? 'selected' : ''}>约定：没做扣钱</option><option value="bonus" ${kd === 'bonus' ? 'selected' : ''}>加分：做了加钱</option><option value="minus" ${kd === 'minus' ? 'selected' : ''}>扣分：发生了扣钱</option></select></label>
+        <label>分组 <input type="text" data-f="group" value="${esc(it.group || '')}" style="width:90px"></label>
+      </div>
+      <div class="r2">
+        <label>频率 <select data-f="type"><option value="daily" ${s.type === 'daily' ? 'selected' : ''}>每天</option><option value="week" ${s.type === 'week' ? 'selected' : ''}>每周几</option><option value="every" ${s.type === 'every' ? 'selected' : ''}>每隔几天</option><option value="none" ${s.type === 'none' ? 'selected' : ''}>不用打卡</option></select></label>
+        ${s.type === 'every' ? `<label>每 <input type="number" data-f="n" min="2" max="30" value="${s.n || 2}" style="width:64px"> 天</label>` : ''}
+        ${s.type !== 'none' && !(kd === 'bonus' && it.ask) ? `<label>${KIND_LABEL[kd]} <input type="number" data-f="fine" min="0" step="1" inputmode="decimal" value="${+it.fine || 0}"></label>` : ''}
+        ${kd === 'bonus' ? `<label><input type="checkbox" data-f="ask" ${it.ask ? 'checked' : ''}> 金额由老婆定</label>` : ''}
+      </div>
+      ${s.type === 'week' ? `<div class="wd">${WD.map((w, d) => `<button data-wd="${d}" class="${(s.days || []).includes(d) ? 'on' : ''}">${w}</button>`).join('')}</div>` : ''}
+      <div class="r2"><input type="text" data-f="hint" value="${esc(it.hint || '')}" placeholder="补充说明（可不填）" style="flex:1;min-width:160px"><button class="btn sm" data-del="${i}">删除</button></div>
+    </div>`;
+  }).join('') || '<div class="note">还没有约定，点“＋ 加一条”。</div>';
+  $('#editors').querySelectorAll('input,select,button').forEach(el => el.disabled = !canWrite);
+  $('#addItem').disabled = $('#startDate').disabled = $('#cur').disabled = !canWrite;
+  if (!dirty) { $('#saveCfg').disabled = true; $('#dirtyNote').textContent = canWrite ? '' : '只能查看，不能修改'; }
+}
+$('#editors').addEventListener('input', e => {
+  const ed = e.target.closest('.ed'); if (!ed) return; const it = draft.items[+ed.dataset.i]; const f = e.target.dataset.f;
+  if (f === 'name' || f === 'group' || f === 'hint') it[f] = e.target.value;
+  else if (f === 'fine') it.fine = Math.max(0, +e.target.value || 0);
+  else if (f === 'n') it.sched = Object.assign({}, it.sched, { n: Math.max(2, +e.target.value || 2) });
+  else return;
+  markDirty();
+});
+$('#editors').addEventListener('change', e => {
+  const ed = e.target.closest('.ed'); if (!ed) return; const it = draft.items[+ed.dataset.i]; const f = e.target.dataset.f;
+  if (f === 'type') { const t = e.target.value; it.sched = t === 'week' ? { type: 'week', days: (it.sched && it.sched.days) || [0, 1, 2, 3, 4, 5, 6] } : t === 'every' ? { type: 'every', n: 2, anchor: today() } : { type: t }; }
+  else if (f === 'kind') { it.kind = e.target.value; if (it.kind !== 'bonus') delete it.ask; }
+  else if (f === 'ask') { it.ask = e.target.checked; }
+  else return;
+  markDirty(); renderSet();
+});
+$('#editors').addEventListener('click', e => {
+  const ed = e.target.closest('.ed'); if (!ed) return; const i = +ed.dataset.i; const it = draft.items[i];
+  if (e.target.dataset.f === 'star') { it.star = !it.star; markDirty(); renderSet(); }
+  else if (e.target.dataset.wd) { const d = +e.target.dataset.wd; const ds = new Set(it.sched.days || []); ds.has(d) ? ds.delete(d) : ds.add(d); it.sched = { type: 'week', days: [...ds].sort() }; markDirty(); renderSet(); }
+  else if (e.target.dataset.del != null) {
+    const b = e.target; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '确认删除'; b.classList.add('warn'); return; }
+    draft.items.splice(i, 1); markDirty(); renderSet();
+  }
+});
+$('#addItem').onclick = () => { draft.items.push({ id: 'i' + Date.now().toString(36), name: '新约定', kind: 'must', group: '约定', sched: { type: 'daily' }, fine: 10, star: false, since: today() }); markDirty(); renderSet(); const all = $('#editors').querySelectorAll('input[data-f=name]'); const last = all[all.length - 1]; if (last) { last.focus(); last.select(); } };
+$('#startDate').onchange = e => { if (e.target.value) { draft.startDate = e.target.value; markDirty(); } };
+$('#cur').oninput = e => { draft.currency = e.target.value.slice(0, 3) || '$'; markDirty(); };
+$('#saveCfg').onclick = () => {
+  draft.items = draft.items.filter(it => it.name.trim());
+  cfg = JSON.parse(JSON.stringify(draft)); dirty = false; draft = null;
+  writeDoc('config/main', cfg).then(() => toast('已保存'));
+  if (days[today()]) saveDay(today(), () => {});   // 今天按新设置算
+  render();
+};
+
+/* ---------- 切换页面 ---------- */
+function setView(v){
+  view = v;
+  ['check', 'stats', 'set'].forEach(x => { $('#v-' + x).hidden = x !== v; $('#v-' + x).style.display = x === v ? 'flex' : 'none'; });
+  document.querySelectorAll('.seg [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  render(); scrollTo(0, 0);
+}
+document.querySelectorAll('.seg [data-v]').forEach(b => b.onclick = () => setView(b.dataset.v));
+
+function render(){
+  if (!cfg) return;
+  if (cur < cfg.startDate) cur = cfg.startDate > today() ? today() : cfg.startDate;
+  if (cur > today()) cur = today();
+  if (view === 'check') renderCheck(); else if (view === 'stats') renderStats(); else renderSet();
+}
+function renderEmpty(){
+  $('#checkList').innerHTML = `<div class="card empty"><div class="hand">还没有约定</div><div class="note" style="margin-bottom:12px">把你们的约定加进来，每天打卡</div>${canWrite ? '<button class="btn pri" id="startBtn">开始添加</button>' : ''}</div>`;
+  const b = $('#startBtn'); if (b) b.onclick = () => { cfg = { items: [], startDate: today(), currency: '$' }; setView('set'); $('#addItem').click(); };
+}
+
+/* ---------- 登录 + 读取数据（Firebase） ---------- */
+let unsubs = [];
+function subscribe(){
+  unsubs.forEach(f => { try { f(); } catch (e) {} }); unsubs = [];
+  loaded = { cfg: false, days: false, pays: false, moods: false };
+  const timer = setTimeout(() => { if (!cfg) { $('#banner').hidden = false; $('#banner').textContent = '暂时连不上数据，请检查网络。连上后会自动显示。'; } }, 10000);
+  const done = () => { if (loaded.cfg && loaded.days && loaded.pays && loaded.moods) { clearTimeout(timer); $('#banner').hidden = true; } };
+  const err = e => { clearTimeout(timer); $('#banner').hidden = false; $('#banner').textContent = e && e.code === 'permission-denied' ? '这个账号没有查看权限，请检查 Firebase 规则里的邮箱。' : '读取数据出错（' + (e && e.code || '未知') + '），请稍后刷新。'; };
+  unsubs.push(db.doc('config/main').onSnapshot(s => {
+    const c = s.exists ? s.data() : null;
+    if (c) { cfg = JSON.parse(JSON.stringify(c)); cfg.items = cfg.items || []; cfg.startDate = cfg.startDate || today(); if (!dirty) draft = null; }
+    loaded.cfg = !s.metadata.fromCache || loaded.cfg; done();
+    if (cfg) render(); else if (!s.metadata.fromCache) renderEmpty();
+  }, err));
+  unsubs.push(db.collection('days').onSnapshot(q => {
+    const m = {}; q.docs.forEach(d => m[d.id] = JSON.parse(JSON.stringify(d.data())));
+    const k = cur; if (document.activeElement === $('#dayNote') && days[k]) m[k] = Object.assign({}, m[k], { note: days[k].note });
+    days = m; loaded.days = true; done(); render();
+  }, err));
+  unsubs.push(db.collection('mood').onSnapshot(q => { const m = {}; q.docs.forEach(d => m[d.id] = Object.assign({}, d.data())); moods = m; loaded.moods = true; done(); render(); }, err));
+  unsubs.push(db.doc('meta/payments').onSnapshot(s => { pays = s.exists ? (s.data().entries || []).map(p => Object.assign({}, p)) : []; loaded.pays = true; done(); render(); }, err));
+}
+
+/* 备份：导出 / 导入（导入只写入备份里有的文档，不删除别的记录） */
+$('#exportBtn').onclick = () => {
+  const data = { app: 'our-promise', v: 1, exportedAt: today(), config: cfg, days, mood: moods, payments: { entries: pays } };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.download = '我们的约定_数据备份_' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('已导出');
+};
+$('#importFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const msg = $('#importMsg'); msg.hidden = false;
+  let d; try { d = JSON.parse(await f.text()); } catch (er) { msg.textContent = '文件打不开，请选“导出”得到的 .json 备份文件。'; return; }
+  if (!d || d.app !== 'our-promise' || !d.config || !Array.isArray(d.config.items)) { msg.textContent = '这不是“我们的约定”的备份文件。'; return; }
+  const nd = Object.keys(d.days || {}).length, nm = Object.keys(d.mood || {}).length;
+  msg.innerHTML = `备份里有 ${d.config.items.length} 条约定、${nd} 天打卡、${nm} 天心情。导入会覆盖同一天的记录。 <button class="btn sm pri" id="importGo">确认导入</button>`;
+  $('#importGo').onclick = async () => {
+    if (!canWrite) { toast('这个账号没有修改权限'); return; }
+    const ops = [['config/main', d.config], ['meta/payments', d.payments || { entries: [] }]]
+      .concat(Object.entries(d.days || {}).map(([k, v]) => ['days/' + k, v]))
+      .concat(Object.entries(d.mood || {}).map(([k, v]) => ['mood/' + k, v]));
+    try {
+      for (let i = 0; i < ops.length; i += 400) { const b = db.batch(); ops.slice(i, i + 400).forEach(([p, v]) => b.set(db.doc(p), v)); await b.commit(); }
+      msg.textContent = '导入完成：' + ops.length + ' 条记录。'; toast('导入完成');
+    } catch (er) { msg.textContent = '导入失败：' + (er && er.code === 'permission-denied' ? '这个账号没有修改权限' : (er && er.message) || er); }
+  };
+};
+
+(function start(){
+  if (!window.FIREBASE_CONFIG || !window.firebase || !firebase.firestore) {
+    $('#banner').hidden = false; $('#banner').textContent = '还没连接 Firebase：请在 firebase-config.js 里填好配置。'; $('#checkList').innerHTML = ''; return;
+  }
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  const auth = firebase.auth(); db = firebase.firestore();
+  try { db.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
+  const showLogin = on => { $('#login').hidden = !on; if (on) setTimeout(() => $('#lEmail').focus(), 50); };
+  $('#loginForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const em = $('#lEmail').value.trim(), pw = $('#lPass').value;
+    if (!em || !pw) { $('#lErr').textContent = '请填写邮箱和密码'; return; }
+    $('#lBtn').disabled = true; $('#lBtn').textContent = '登录中…'; $('#lErr').textContent = '';
+    auth.signInWithEmailAndPassword(em, pw).catch(er => {
+      const m = { 'auth/invalid-credential': '邮箱或密码不对', 'auth/wrong-password': '邮箱或密码不对', 'auth/user-not-found': '没有这个账号', 'auth/invalid-email': '邮箱格式不对', 'auth/too-many-requests': '试太多次了，请稍后再试', 'auth/network-request-failed': '网络连接失败，请检查网络' }[er.code];
+      $('#lErr').textContent = m || ('登录失败：' + (er.message || er.code));
+    }).finally(() => { $('#lBtn').disabled = false; $('#lBtn').textContent = '登录'; });
+  });
+  $('#logout').onclick = e => { const b = e.target; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '确认退出'; b.classList.add('warn'); return; } auth.signOut(); b.dataset.sure = ''; b.textContent = '退出登录'; b.classList.remove('warn'); };
+  auth.onAuthStateChanged(user => {
+    if (!user) { unsubs.forEach(f => { try { f(); } catch (e) {} }); unsubs = []; cfg = null; days = {}; moods = {}; pays = []; showLogin(true); return; }
+    showLogin(false); canWrite = true;
+    $('#acctWho').textContent = '已登录：' + (user.email || '');
+    subscribe();
+  });
+  // 过了午夜自动换到新的一天
+  let lastDay = today();
+  setInterval(() => { const t = today(); if (t !== lastDay) { if (cur === lastDay) cur = t; lastDay = t; render(); } }, 60000);
+})();
+})();
+</script>
+</body>
+</html>
